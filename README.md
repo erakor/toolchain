@@ -24,6 +24,7 @@ Tools it configures:
 | Lint baseline (oxlint)                                       | `oxlint/base.json`, `oxlint/react.json`       | `.oxlintrc.json` `extends` it                                               |
 | shadcn/ui exemptions (oxlint, knip)                          | `oxlint/shadcn.json`, `knip/shadcn.mjs`       | opt in: see [shadcn/ui](#shadcnui)                                          |
 | Storybook lint and knip                                      | `oxlint/storybook.json`, `knip/storybook.mjs` | opt in: see [Storybook](#storybook)                                         |
+| Next.js lint                                                 | `oxlint/next.json`                            | opt in: see [Next.js](#nextjs)                                              |
 | Secret env var rule                                          | `oxlint/plugins/secret-env.mjs`               | `jsPlugins` in `.oxlintrc.json`                                             |
 | TypeScript                                                   | `tsconfig/{base,react,node}.json`             | tsconfig `extends`                                                          |
 | Tailwind class sorting (oxfmt)                               | `tailwind()` in `oxfmt/index.mjs`             | `sortTailwindcss: tailwind('src/index.css')`                                |
@@ -36,7 +37,7 @@ Tools it configures:
 ## Using it in a JS/TS package
 
 ```bash
-pnpm add -D oxlint oxfmt "@erakor/toolchain@github:erakor/toolchain#v1.5.0"
+pnpm add -D oxlint oxfmt "@erakor/toolchain@github:erakor/toolchain#v1.6.0"
 ```
 
 `oxfmt.config.ts` (oxfmt finds only `.oxfmtrc.json(c)` and `oxfmt.config.ts`/`.mts`, not `.mjs`):
@@ -146,7 +147,7 @@ Pull requests read/write on every repo in `consumers.json`. The bump PR and Reno
 the same lines; merge whichever lands first and the other goes quiet. `pnpm consumers:doctor` needs `gh`
 signed in; `pnpm consumers:bump --dry-run` clones each consumer and shows the diff without pushing.
 
-Pin the package as a `vX.Y.Z` tag (`github:erakor/toolchain#v1.5.0`) so Renovate can update it; a
+Pin the package as a `vX.Y.Z` tag (`github:erakor/toolchain#v1.6.0`) so Renovate can update it; a
 bare commit SHA works for the bump script and the doctor but Renovate leaves it alone. A workflow
 pin is a commit SHA with a `# vX.Y.Z` comment, which Renovate and the bump script both keep.
 
@@ -156,6 +157,27 @@ Change it here and run `pnpm lint && pnpm format:check && pnpm typecheck && pnpm
 (the smoke test runs), merge it, then tag a release (`vX.Y.Z`, and move `v1` for the reusable
 workflow). The tag opens a bump PR in each consumer, Renovate catches any it missed, and
 `sync.yml` opens a PR for copied files.
+
+## Next.js
+
+A Next.js package adds `oxlint/next.json` after the React baseline. It turns on oxlint's `nextjs`
+plugin, Node globals (route handlers and server components run on the server) and both
+`secret-env` rules, so the package needs no `jsPlugins` of its own:
+
+```json
+{
+  "extends": [
+    "./node_modules/@erakor/toolchain/oxlint/react.json",
+    "./node_modules/@erakor/toolchain/oxlint/next.json"
+  ]
+}
+```
+
+A secret-looking name that is safe in the browser still goes in the package's own config, with
+the reason next to it: `"secret-env/no-public-secret": ["error", { "allow": ["NAME"] }]`.
+
+In a pnpm workspace with several Next.js apps (erakor/playground), one root `.oxlintrc.json` covers
+them all; each app's `oxfmt.config.mts` adds `tailwind()` for its own stylesheet.
 
 ## shadcn/ui
 
