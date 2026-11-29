@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react", "jsx-a11y", "nextjs"],
+  "env": {
+    "node": true
+  },
+  "jsPlugins": ["./plugins/secret-env.mjs"],
+  "rules": {
+    "secret-env/no-public-secret": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/next.config.*"],
+      "rules": { "secret-env/no-secret-in-config-env": "error" }
+    }
+  ]
+}

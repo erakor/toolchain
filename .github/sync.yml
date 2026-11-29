@@ -13,6 +13,7 @@ group:
       erakor/markdown-preview
       erakor/taime
       erakor/katremil
+      erakor/playground
       erakor/alfresco
 
   - files:
@@ -24,6 +25,7 @@ group:
       erakor/markdown-preview
       erakor/taime
       erakor/katremil
+      erakor/playground
 
   - files:
       - source: swift/swift-format.json

@@ -1,0 +1,3 @@
+{
+  "extends": ["../../../oxlint/react.json", "../../../oxlint/next.json"]
+}

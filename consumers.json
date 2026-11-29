@@ -35,5 +35,11 @@
     "packageDir": null,
     "smoke": false,
     "note": "Swift only: no package.json, only the swift-checks.yml pin."
+  },
+  {
+    "repo": "erakor/playground",
+    "packageDir": ".",
+    "smoke": true,
+    "note": "pnpm workspace: the root package.json holds the toolchain and runs the checks for every app."
   }
 ]
